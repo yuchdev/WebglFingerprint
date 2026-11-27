@@ -28,3 +28,12 @@ WebGL Device Fingerprinting algorithm implementation in JavaScript. For usage ju
 - **Modern JS**: Rewritten using modern JavaScript (ES6+) and OOP principles.
 - **Documentation**: Comprehensive documentation of the algorithm and code.
 
+
+## Algorithm
+
+The page produces two independent MD5 fingerprints of the browser's WebGL environment:
+
+1. **Context fingerprint** — every available WebGL implementation is probed (`webgl2`, `webgl`, `experimental-webgl`, ...), and the first working context is queried for its version and vendor strings, GPU limits, shader precision, supported extensions, antialiasing, ANGLE usage, and the unmasked vendor/renderer when `WEBGL_debug_renderer_info` is exposed. The values are written into the report table, and the hash is taken over the table's rendered text.
+2. **Image fingerprint** — a fixed gradient triangle is drawn with a small vertex/fragment shader pair on an offscreen 256x128 canvas, the pixels are read back with `readPixels`, and the raw RGBA data is hashed. Differences in GPUs, drivers, and rasterization show up as different pixels and therefore a different hash.
+
+Together the two hashes identify the device's graphics stack from both what it reports and how it actually renders. See [docs/fingerprinting.md](docs/fingerprinting.md) for the full description.

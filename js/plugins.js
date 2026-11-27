@@ -84,7 +84,7 @@ const Cookies = (function () {
                     let name = parts[0].replace(rdecode, decodeURIComponent);
                     cookie = (converter.read || converter)(cookie, name) || cookie.replace(rdecode, decodeURIComponent);
 
-                    if (api.json) {
+                    if (this && this.json) {
                         try {
                             cookie = JSON.parse(cookie);
                         } catch (e) {}
